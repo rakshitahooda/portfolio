@@ -1,0 +1,1687 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Rakshita Hooda — AI/ML Engineer &amp; Systems Builder</title>
+<!-- Font and Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<!-- Tailwind CSS CDN with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#000000',
+              900: '#040407',
+              850: '#08080c',
+              800: '#0f0f16',
+              700: '#1b1b26'
+            },
+            accent: {
+              purple: '#8B5CF6',
+              purpleGlow: '#7C3AED',
+              purpleLight: '#C084FC',
+              purpleVibrant: '#9333EA',
+              yellow: '#C084FC',
+              yellowBright: '#D8B4FE'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+            display: ['"Space Grotesk"', 'sans-serif']
+          },
+          animation: {
+            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float-slow': 'floatBadge 5s ease-in-out infinite',
+            'float-reverse': 'floatBadgeReverse 6s ease-in-out infinite'
+          },
+          keyframes: {
+            floatBadge: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-7px)' }
+            },
+            floatBadgeReverse: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(6px)' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom Aesthetics & Visual Accents -->
+<style data-purpose="base-theme">
+    :root {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    html {
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      background-color: #000000;
+      color: #E2E8F0;
+      background-image: 
+        radial-gradient(circle at 18% 18%, rgba(139, 92, 246, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.06) 0%, transparent 38%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Custom Glass Panel and Glow Shadows */
+    .glass-card {
+      background: rgba(8, 8, 12, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 10px 32px -10px rgba(139, 92, 246, 0.22);
+    }
+
+    .glass-card-accent:hover {
+      border-color: rgba(192, 132, 252, 0.4);
+      box-shadow: 0 10px 30px -10px rgba(147, 51, 234, 0.2);
+    }
+
+    /* Hover brand specifics */
+    .hover-mail:hover {
+      color: #E53935 !important;
+      border-color: rgba(229, 57, 53, 0.4) !important;
+    }
+    .hover-linkedin:hover {
+      color: #0A66C2 !important;
+      border-color: rgba(10, 102, 194, 0.4) !important;
+    }
+    .hover-github:hover {
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* Interactive Mouse Tracking Purple Gradient Headline on AMOLED Black Canvas */
+    .interactive-purple-gradient {
+      background: radial-gradient(
+        circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        #ffffff 0%,
+        #faf5ff 14%,
+        #f3e8ff 26%,
+        #e9d5ff 40%,
+        #d8b4fe 55%,
+        #c084fc 70%,
+        #a855f7 84%,
+        #8b5cf6 96%,
+        #7c3aed 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: background-position 0.05s ease-out;
+      will-change: background;
+      display: inline-block;
+    }
+
+    /* Easter Egg Sunglasses Styles - INSTANT HOVER with spring pop & bounce */
+    .sunglasses-easter-egg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 142px;
+      height: 66px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -15%) scale(0.65) rotate(-6deg);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.34, 1.6, 0.64, 1), visibility 0.2s;
+      z-index: 50;
+    }
+
+    .sunglasses-easter-egg.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    .sunglasses-easter-egg.dismissing {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -20%) scale(0.7) rotate(5deg);
+      transition: opacity 0.18s ease-out, transform 0.22s ease-out, visibility 0.18s;
+    }
+
+    /* Holographic Neural Portrait Frame Tilt Stage */
+    .hologram-stage {
+      perspective: 1200px;
+    }
+
+    .hologram-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease-out;
+      will-change: transform;
+    }
+
+    .floating-pill {
+      background: rgba(10, 8, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: 0 8px 24px -6px rgba(139, 92, 246, 0.35), inset 0 0 12px rgba(192, 132, 252, 0.08);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .floating-pill:hover {
+      border-color: rgba(216, 180, 254, 0.7);
+      box-shadow: 0 10px 30px -4px rgba(168, 85, 247, 0.55), inset 0 0 16px rgba(216, 180, 254, 0.2);
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    /* Cyber Corner Brackets */
+    .bracket-tl {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      width: 22px;
+      height: 22px;
+      border-top: 2px solid #c084fc;
+      border-left: 2px solid #c084fc;
+      border-top-left-radius: 6px;
+      pointer-events: none;
+    }
+    .bracket-tr {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-top: 2px solid #c084fc;
+      border-right: 2px solid #c084fc;
+      border-top-right-radius: 6px;
+      pointer-events: none;
+    }
+    .bracket-bl {
+      position: absolute;
+      bottom: -8px;
+      left: -8px;
+      width: 22px;
+      height: 22px;
+      border-bottom: 2px solid #c084fc;
+      border-left: 2px solid #c084fc;
+      border-bottom-left-radius: 6px;
+      pointer-events: none;
+    }
+    .bracket-br {
+      position: absolute;
+      bottom: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-bottom: 2px solid #c084fc;
+      border-right: 2px solid #c084fc;
+      border-bottom-right-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* Animated pulse rim */
+    @keyframes cyberRimGlow {
+      0%, 100% {
+        border-color: rgba(192, 132, 252, 0.4);
+        box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+      }
+      50% {
+        border-color: rgba(216, 180, 254, 0.7);
+        box-shadow: 0 0 45px rgba(192, 132, 252, 0.45);
+      }
+    }
+
+    .cyber-rim-pulse {
+      animation: cyberRimGlow 4s ease-in-out infinite;
+    }
+
+    /* Toast Notification Animation Styles */
+    #copyToast {
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #copyToast.toast-visible {
+      opacity: 1 !important;
+      transform: translate(-50%, 0) scale(1) !important;
+      pointer-events: auto !important;
+    }
+    #copyToast.toast-hidden {
+      opacity: 0 !important;
+      transform: translate(-50%, 1rem) scale(0.95) !important;
+      pointer-events: none !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #191826;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-200 antialiased selection:bg-purple-600/30 selection:text-purple-200 bg-black" style="overflow: hidden;">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-40 w-full border-b border-white/5 bg-black/90 backdrop-blur-xl" id="siteHeader">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+<!-- Brand & Status Identity -->
+<a class="flex items-center gap-3 group nav-scroll-link" href="#home" id="brandLogoLink">
+<div class="h-9 w-9 rounded-lg bg-obsidian-850 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:border-purple-400 transition-colors font-mono font-bold text-sm">
+          &lt;/&gt;
+        </div>
+<div>
+<span class="font-display font-bold tracking-tight text-white group-hover:text-purple-300 transition-colors text-base">
+            Rakshita Hooda
+          </span>
+</div>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-1 bg-obsidian-900/90 p-1.5 rounded-full border border-white/5 text-xs font-medium text-slate-300" id="desktopNav">
+<a class="nav-scroll-link px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-all cursor-pointer" href="#about">About</a>
+<a class="nav-scroll-link px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-all cursor-pointer" href="#projects">Projects</a>
+<a class="nav-scroll-link px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-all cursor-pointer" href="#tech-stack">Tech Stack</a>
+<a class="nav-scroll-link px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-all cursor-pointer" href="#experience">Experience</a>
+<a class="nav-scroll-link px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition-all cursor-pointer" href="#contact">Contact</a>
+</nav>
+<!-- Quick Action Utilities -->
+<div class="flex items-center gap-2.5">
+<!-- Interactive Dossier / Quick Bio Modal Trigger -->
+<button class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-950/60 border border-purple-500/40 text-purple-200 hover:bg-purple-900/60 hover:border-purple-400 transition-all cursor-pointer shadow-sm shadow-purple-950" data-purpose="trigger-bio-modal" id="openModalBtn">
+<i class="fa-regular fa-id-badge text-purple-300"></i>
+<span class="hidden sm:inline">In Short ;)</span>
+<span class="sm:hidden">Dossier</span>
+</button>
+<!-- GitHub Profile External Link -->
+<a class="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 text-slate-200 hover:text-white hover:border-white transition-colors hover-github" href="https://github.com/rakshitahooda" rel="noopener noreferrer" target="_blank">
+<i class="fa-brands fa-github text-sm"></i>
+<span class="hidden sm:inline">GitHub</span>
+</a>
+<!-- Resume Download / View Action -->
+<a class="hidden lg:flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white transition-colors shadow-sm shadow-purple-600/30" href="https://drive.google.com/file/d/13fMZXqmfTaYQcgXlEvstBqueoZXaaqwC/view" rel="noopener noreferrer" target="_blank">
+<i class="fa-solid fa-arrow-down-to-bracket text-xs"></i>
+<span class="">Resume</span>
+</a>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<main class="relative pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden bg-black" id="home">
+<!-- Ambient High-Density Particle Canvas System (Cursor-Reactive Constellation) -->
+<canvas aria-hidden="true" class="absolute inset-0 pointer-events-none w-full h-full block" id="particle-canvas" style="position: absolute; inset: 0; pointer-events: none; z-index: 1;" width="1264" height="859"></canvas>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+<!-- Left Column: Value Proposition & Personal Narrative -->
+<div class="lg:col-span-7 flex flex-col justify-center">
+<!-- Eyebrow Badge -->
+<div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-purple-950/60 border border-purple-500/30 text-xs font-mono text-purple-300 mb-5 shadow-inner">
+</div>
+<!-- Main Hero Headline directly on AMOLED dark canvas with cursor-reactive dynamic purple gradient -->
+<div class="relative max-w-2xl mb-5 group/herobox" id="heroNameCard">
+<div class="absolute -inset-10 pointer-events-none -z-10 blur-2xl opacity-70" style="background: radial-gradient(280px at 30% 60%, rgba(250, 204, 21, 0.18) 0%, rgba(234, 179, 8, 0.08) 50%, transparent 80%);"></div>
+<div class="flex items-center gap-2 text-xs font-mono text-purple-400/90 uppercase tracking-widest mb-2">
+</div>
+<!-- Hi, I'm in crisp pure white text directly on black -->
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white leading-tight">
+  Hi, I’m
+</h2>
+<!-- Rakshita Hooda with mouse-reactive pure white into vibrant electric purple gradient -->
+<h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tight leading-none mt-1 select-none">
+<span class="interactive-purple-gradient drop-shadow-sm transition-transform duration-150" id="reactiveNameText" style="-webkit-text-fill-color: transparent; background-clip: text; --mouse-x: 50.04%; --mouse-y: 49.97%;">Rakshita H<span class="relative inline-block cursor-pointer select-none" id="hooda-oo-trigger"><span class="select-none">oo</span><!-- Easter Egg Sunglasses Container: Strictly hidden on initial load; pops up INSTANTLY on hover over 'oo' --><span aria-hidden="true" class="sunglasses-easter-egg flex items-center justify-center pointer-events-none" id="easterEggGlasses" style="-webkit-text-fill-color: initial;"><svg class="w-full h-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.98)] filter overflow-visible" fill="none" viewBox="0 0 110 52" xmlns="http://www.w3.org/2000/svg"><path d="M2 17 C12 16 22 17 28 18" stroke="#e4e4e7" stroke-linecap="round" stroke-width="2"></path><path d="M82 18 C88 17 98 16 108 17" stroke="#e4e4e7" stroke-linecap="round" stroke-width="2"></path><circle cx="28" cy="27" fill="#050508" r="22" stroke="#f4f4f5" stroke-width="2.6"></circle><circle cx="28" cy="27" fill="#09090d" r="19.5" stroke="#3f3f46" stroke-width="1.2"></circle><circle cx="82" cy="27" fill="#050508" r="22" stroke="#f4f4f5" stroke-width="2.6"></circle><circle cx="82" cy="27" fill="#09090d" r="19.5" stroke="#3f3f46" stroke-width="1.2"></circle><path d="M50 24 Q55 16 60 24" fill="none" stroke="#f4f4f5" stroke-linecap="round" stroke-width="2.6"></path><path d="M50 28 Q55 22 60 28" fill="none" stroke="#a1a1aa" stroke-linecap="round" stroke-width="1.5"></path><path d="M15 15 C20 10 33 10 40 18" filter="drop-shadow(0 0 4px rgba(255,255,255,0.9))" stroke="rgba(255,255,255,0.9)" stroke-linecap="round" stroke-width="2.8"></path><path d="M13 22 C16 18 24 16 28 19" stroke="rgba(255,255,255,0.4)" stroke-linecap="round" stroke-width="1.6"></path><path d="M69 15 C74 10 87 10 94 18" filter="drop-shadow(0 0 4px rgba(255,255,255,0.9))" stroke="rgba(255,255,255,0.9)" stroke-linecap="round" stroke-width="2.8"></path><path d="M67 22 C70 18 78 16 82 19" stroke="rgba(255,255,255,0.4)" stroke-linecap="round" stroke-width="1.6"></path><circle cx="49.5" cy="25.5" fill="#ffffff" r="1.3"></circle><circle cx="60.5" cy="25.5" fill="#ffffff" r="1.3"></circle></svg></span></span>da</span>
+</h1>
+</div>
+<!-- Role & Specialization -->
+<!-- Core Bio Paragraph -->
+<p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-7">
+  I engineer production-minded AI pipelines, unsupervised anomaly detection autoencoders, and retrieval-augmented systems. Driven by latency optimization, clean abstractions, and solving tangible real-world problems.
+</p>
+<!-- CTAs and Social Links -->
+<div class="flex flex-wrap items-center gap-3.5 mb-8">
+<a class="nav-scroll-link inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm tracking-wide transition-all transform hover:-translate-y-0.5 shadow-lg shadow-purple-600/25" href="#projects">
+<span class="">View Projects</span>
+<i class="fa-solid fa-arrow-right text-xs"></i>
+</a>
+<a class="nav-scroll-link inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-obsidian-850 hover:bg-obsidian-800 border border-purple-500/30 text-purple-200 font-semibold text-sm transition-all transform hover:-translate-y-0.5 hover-mail" href="#contact">
+<i class="fa-regular fa-envelope"></i>
+<span class="">Get in Touch</span>
+</a>
+<div class="flex items-center gap-2 pl-2 border-l border-white/10">
+<a class="h-9 w-9 rounded-lg bg-obsidian-850 border border-white/5 flex items-center justify-center text-slate-300 hover:text-white hover:border-white hover:shadow-[0_0_16px_rgba(255,255,255,0.4)] transition-all hover-github" href="https://github.com/rakshitahooda" rel="noopener noreferrer" target="_blank" title="GitHub Profile"><i class="fa-brands fa-github text-sm"></i></a>
+<a class="h-9 w-9 rounded-lg bg-obsidian-850 border border-white/5 flex items-center justify-center text-slate-300 hover:text-[#0A66C2] hover:border-[#0A66C2]/40 transition-colors hover-linkedin" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn Profile">
+<i class="fa-brands fa-linkedin text-sm"></i>
+</a>
+<button class="h-9 px-3 rounded-lg bg-obsidian-850 border border-white/5 flex items-center gap-1.5 text-xs text-slate-300 hover:text-[#c084fc] hover:border-purple-500/40 hover:shadow-[0_0_16px_rgba(192,132,252,0.35)] transition-all cursor-pointer hover-mail" id="copyEmailQuickBtn" title="Copy Email"><i class="fa-regular fa-copy" id="quickCopyIcon"></i><span class="" id="quickCopyLabel">Copy Email</span></button>
+</div>
+</div>
+<!-- Highlight KPI / Metric Strip -->
+<div class="grid grid-cols-3 gap-3 max-w-lg pt-4 border-t border-white/5 font-mono text-xs">
+<div>
+<div class="text-white font-bold text-lg font-display">99.2%</div>
+<div class="text-slate-400 text-[11px]">Fraud Detection ROC-AUC</div>
+</div>
+<div>
+<div class="text-purple-400 font-bold text-lg font-display">&lt; 120ms</div>
+<div class="text-slate-400 text-[11px]">RAG Vector Lookup</div>
+</div>
+<div>
+<div class="text-purple-300 font-bold text-lg font-display">4+ Core</div>
+<div class="text-slate-400 text-[11px]">End-to-End ML Apps</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sleek Holographic Neural Architecture Frame & Floating Pill Stack (Replaces rotating ribbons) -->
+<div class="lg:col-span-5 flex justify-center items-center py-6 sm:py-8 lg:py-0">
+<div class="hologram-stage relative w-full max-w-[440px] flex items-center justify-center">
+<!-- Ambient Neon Aura Background Glows -->
+<div class="absolute -inset-6 bg-gradient-to-tr from-purple-700/35 via-fuchsia-600/25 to-indigo-600/30 rounded-full blur-3xl opacity-80 pointer-events-none -z-20"></div>
+<div class="absolute w-72 h-72 bg-purple-500/20 rounded-full blur-2xl pointer-events-none -z-20 animate-pulse"></div>
+<!-- Outer High-Tech Frame Container with 3D Tilt Hook -->
+<div class="hologram-card relative p-3 sm:p-4 rounded-[42px] border border-purple-500/35 cyber-rim-pulse bg-black/40 backdrop-blur-sm group select-none cursor-crosshair" id="hologramCard" style="transform: rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);">
+<!-- Delicate Illuminated Corner Brackets -->
+<span class="bracket-tl"></span>
+<span class="bracket-tr"></span>
+<span class="bracket-bl"></span>
+<span class="bracket-br"></span>
+<!-- Floating Pill Badges Stack around card perimeter (interactive levitation chips) -->
+<!-- Top-Left Floating Badge -->
+<div class="floating-pill animate-float-slow absolute -top-4 -left-4 sm:-left-8 z-30 px-3.5 py-1.5 rounded-full flex items-center gap-2 pointer-events-auto cursor-pointer">
+<span class="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc] animate-ping"></span>
+<span class="text-[11px] font-mono font-bold tracking-wider text-purple-200">✦ AI &amp; SYSTEMS ARCHITECT</span>
+</div>
+<!-- Top-Right Floating Badge -->
+<div class="floating-pill animate-float-reverse absolute -top-5 -right-3 sm:-right-7 z-30 px-3 py-1.5 rounded-full flex items-center gap-1.5 pointer-events-auto cursor-pointer">
+<span class="text-[10px] font-mono font-bold tracking-wider text-white">&nbsp;REAL-TIME INFERENCE</span>
+</div>
+<!-- Center Portrait Card Structure -->
+<div class="relative w-[285px] sm:w-[320px] h-[385px] sm:h-[435px] rounded-[34px] p-2 bg-gradient-to-b from-purple-500/40 via-purple-900/20 to-black/90 border border-purple-500/40 shadow-[0_20px_60px_-15px_rgba(124,58,237,0.35)] backdrop-blur-md">
+<!-- Inner Shaped Photo Frame with Rakshita's Portrait https://lh3.googleusercontent.com/aida-public/AB6AXuDxpl5SYhlGkLjbPpbFdWAguA3DdDQR7l4-fjvmjJwPScUsfysIgPrk_ij05i9WOV1mOhKsPragbfuR6fltKh0bKLNsejiThg4CgyDxS9sGwFl5hmfdq0XQo67I2vILFBudVeYZnrPQ4AHf23Mvhi4As8xizaTW4ecnIQRwjfrtHqeCsZbDstGa1Dukh2rWzXA2PqwBYjLhklvTWLXTHt2MgEkM_KrEJ2fKpCaR0hs70ZTV5STzce6Q -->
+<div class="relative w-full h-full rounded-[28px] overflow-hidden bg-obsidian-950 border border-white/10 shadow-inner">
+<img alt="Rakshita Hooda — AI/ML Engineer" class="w-full h-full object-cover filter brightness-[1.03] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxpl5SYhlGkLjbPpbFdWAguA3DdDQR7l4-fjvmjJwPScUsfysIgPrk_ij05i9WOV1mOhKsPragbfuR6fltKh0bKLNsejiThg4CgyDxS9sGwFl5hmfdq0XQo67I2vILFBudVeYZnrPQ4AHf23Mvhi4As8xizaTW4ecnIQRwjfrtHqeCsZbDstGa1Dukh2rWzXA2PqwBYjLhklvTWLXTHt2MgEkM_KrEJ2fKpCaR0hs70ZTV5STzce6Q" style="object-position: center 25%;">
+<!-- Subtle Gradient Vignette & Darkening Rim -->
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 pointer-events-none"></div>
+<!-- Top-Left Status Pill -->
+<div class="absolute top-3.5 left-3.5 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[11px] font-mono text-purple-200 shadow-md">
+<span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+<span class="font-bold tracking-wide">Online · Building</span>
+</div>
+<!-- Top-Right Candidate Button Trigger -->
+<button class="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-black/80 hover:bg-purple-900/80 border border-white/15 text-purple-300 hover:text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md" onclick="document.getElementById('openModalBtn').click()" title="Open Dossier">
+<i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- END: HeroSection -->
+<!-- BEGIN: AboutAndEngineeringPrinciples -->
+<section class="py-16 border-t border-white/5 relative bg-black" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="max-w-3xl mb-12">
+<div class="text-xs font-mono text-purple-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+<span class="w-6 h-px bg-purple-500"></span>
+          Engineering Mindset
+        </div>
+<h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+          Building systems that connect mathematical rigor with pragmatic software engineering.
+        </h2>
+<p class="text-slate-400 mt-3 text-base leading-relaxed">
+          I am a Computer Science &amp; Engineering student focused on applied AI/ML pipelines and low-latency infrastructure. Rather than leaving models inside Jupyter Notebooks, I architect complete deployments with reproducible evaluation loops, vector databases, and responsive clients.
+        </p>
+</div>
+<!-- Core Principle Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: AI & ML Systems -->
+<div class="glass-card rounded-2xl p-6 relative group overflow-hidden">
+<div class="h-10 w-10 rounded-xl bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-300 text-lg mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-brain"></i>
+</div>
+<h3 class="text-lg font-display font-bold text-white mb-2">Applied AI &amp; ML Systems</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-4">
+            Hands-on implementation of unsupervised Autoencoders for outlier detection, fine-tuning retrieval pipelines, and vector similarity benchmarks across high-dimensional embeddings.
+          </p>
+<ul class="text-xs font-mono text-slate-400 space-y-1.5 border-t border-white/5 pt-3">
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-[10px]"></i> RAG Architecture &amp; Context Caching</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-[10px]"></i> Anomaly Detection Autoencoders</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-[10px]"></i> Scikit-Learn, TensorFlow, PyTorch</li>
+</ul>
+</div>
+<!-- Card 2: Modern Full-Stack & Infra -->
+<div class="glass-card rounded-2xl p-6 relative group overflow-hidden">
+<div class="h-10 w-10 rounded-xl bg-purple-950/60 border border-purple-400/30 flex items-center justify-center text-purple-300 text-lg mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-network-wired"></i>
+</div>
+<h3 class="text-lg font-display font-bold text-white mb-2">Full-Stack &amp; Inference APIs</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-4">
+            Wrapping deep learning weights with high-throughput FastAPI endpoints, asynchronous processing queues, ChromaDB semantic indexes, and clean interactive dashboards.
+          </p>
+<ul class="text-xs font-mono text-slate-400 space-y-1.5 border-t border-white/5 pt-3">
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-[10px]"></i> FastAPI Asynchronous Microservices</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-[10px]"></i> Streamlit &amp; React Frontends</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-[10px]"></i> Dockerized Reproducibility</li>
+</ul>
+</div>
+<!-- Card 3: Algorithmic Problem Solving -->
+<div class="glass-card rounded-2xl p-6 relative group overflow-hidden">
+<div class="h-10 w-10 rounded-xl bg-blue-900/30 border border-blue-500/30 flex items-center justify-center text-blue-300 text-lg mb-4 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-chart-gantt"></i>
+</div>
+<h3 class="text-lg font-display font-bold text-white mb-2">Algorithmic Problem Solving</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-4">
+            Strong foundation in data structures, priority-queue dispatchers, concurrency management, and multi-core CPU/GPU resource scheduling with automated test suites.
+          </p>
+<ul class="text-xs font-mono text-slate-400 space-y-1.5 border-t border-white/5 pt-3">
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-[10px]"></i> Priority-driven Gantt Scheduling</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-[10px]"></i> C++ / Python Performance Profiling</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-[10px]"></i> Strict Complexity Constraints</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AboutAndEngineeringPrinciples -->
+<!-- BEGIN: TechnicalStackSection -->
+<section class="py-16 border-t border-white/5 bg-black" id="tech-stack">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<div class="text-xs font-mono text-purple-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+<span class="w-6 h-px bg-purple-400"></span>
+            Technical Arsenal
+          </div>
+<h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+            Tools, Frameworks &amp; Technologies
+          </h2>
+<p class="text-slate-400 mt-2 text-sm max-w-xl">
+            Proficient across the machine learning engineering stack from data exploration to containerized API deployment.
+          </p>
+</div>
+<!-- Filter Pill Buttons -->
+<div class="flex flex-wrap items-center gap-1.5 bg-obsidian-850 p-1 rounded-xl border border-white/10 text-xs">
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg bg-purple-600 text-white font-medium transition-all" data-filter="all">All (14)</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="ai">AI / ML</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="lang">Languages</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="backend">Backend &amp; DB</button>
+</div>
+</div>
+<!-- Skill Badges Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5" id="techStackGrid">
+<!-- Python -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="lang">
+<div class="h-10 w-10 rounded-lg bg-[#3776AB]/15 flex items-center justify-center text-[#3776AB] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-brands fa-python"></i>
+</div>
+<span class="text-xs font-semibold text-white">Python</span>
+<span class="text-[10px] font-mono text-purple-400 mt-0.5">Primary</span>
+</div>
+<!-- C++ -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="lang">
+<div class="h-10 w-10 rounded-lg bg-[#00599C]/15 flex items-center justify-center text-[#00599C] text-xl mb-2 group-hover:scale-110 transition-transform">
+<span class="font-mono font-bold text-sm">C++</span>
+</div>
+<span class="text-xs font-semibold text-white">C++</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">DSA / Core</span>
+</div>
+<!-- TypeScript -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="lang">
+<div class="h-10 w-10 rounded-lg bg-[#3178C6]/15 flex items-center justify-center text-[#3178C6] text-xl mb-2 group-hover:scale-110 transition-transform">
+<span class="font-mono font-bold text-sm">TS</span>
+</div>
+<span class="text-xs font-semibold text-white">TypeScript</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">Frontend</span>
+</div>
+<!-- TensorFlow -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="ai">
+<div class="h-10 w-10 rounded-lg bg-[#FF6F00]/15 flex items-center justify-center text-[#FF6F00] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-diagram-project"></i>
+</div>
+<span class="text-xs font-semibold text-white">TensorFlow</span>
+<span class="text-[10px] font-mono text-purple-400 mt-0.5">Autoencoders</span>
+</div>
+<!-- PyTorch -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="ai">
+<div class="h-10 w-10 rounded-lg bg-[#EE4C2C]/15 flex items-center justify-center text-[#EE4C2C] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-fire"></i>
+</div>
+<span class="text-xs font-semibold text-white">PyTorch</span>
+<span class="text-[10px] font-mono text-purple-400 mt-0.5">Transformers</span>
+</div>
+<!-- Scikit-Learn -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="ai">
+<div class="h-10 w-10 rounded-lg bg-[#F7931E]/15 flex items-center justify-center text-[#F7931E] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+<span class="text-xs font-semibold text-white">scikit-learn</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">Evaluation</span>
+</div>
+<!-- React -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="backend">
+<div class="h-10 w-10 rounded-lg bg-[#61DAFB]/15 flex items-center justify-center text-[#61DAFB] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-brands fa-react"></i>
+</div>
+<span class="text-xs font-semibold text-white">React.js</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">Interactive UI</span>
+</div>
+<!-- FastAPI -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="backend">
+<div class="h-10 w-10 rounded-lg bg-[#009688]/15 flex items-center justify-center text-[#009688] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-bolt"></i>
+</div>
+<span class="text-xs font-semibold text-white">FastAPI</span>
+<span class="text-[10px] font-mono text-emerald-400 mt-0.5">Async REST</span>
+</div>
+<!-- Streamlit -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="ai">
+<div class="h-10 w-10 rounded-lg bg-[#FF4B4B]/15 flex items-center justify-center text-[#FF4B4B] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-crown"></i>
+</div>
+<span class="text-xs font-semibold text-white">Streamlit</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">ML Demos</span>
+</div>
+<!-- ChromaDB -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="ai">
+<div class="h-10 w-10 rounded-lg bg-[#8B5CF6]/15 flex items-center justify-center text-accent-purple text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-database"></i>
+</div>
+<span class="text-xs font-semibold text-white">ChromaDB</span>
+<span class="text-[10px] font-mono text-purple-400 mt-0.5">Vector Store</span>
+</div>
+<!-- SQLite / SQL -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="backend">
+<div class="h-10 w-10 rounded-lg bg-[#003B57]/15 flex items-center justify-center text-[#61DAFB] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-server"></i>
+</div>
+<span class="text-xs font-semibold text-white">SQLite / SQL</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">Persistence</span>
+</div>
+<!-- Git & GitHub -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="backend">
+<div class="h-10 w-10 rounded-lg bg-[#F05032]/15 flex items-center justify-center text-[#F05032] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-brands fa-git-alt"></i>
+</div>
+<span class="text-xs font-semibold text-white">Git / VCS</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">CI/CD Flows</span>
+</div>
+<!-- Docker -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center text-center group cursor-default" data-category="backend">
+<div class="h-10 w-10 rounded-lg bg-[#2496ED]/15 flex items-center justify-center text-[#2496ED] text-xl mb-2 group-hover:scale-110 transition-transform">
+<i class="fa-brands fa-docker"></i>
+</div>
+<span class="text-xs font-semibold text-white">Docker</span>
+<span class="text-[10px] font-mono text-slate-400 mt-0.5">Containers</span>
+</div>
+<!-- More Stack indicator -->
+<div class="tech-item glass-card rounded-xl p-3.5 flex flex-col items-center justify-center text-center border-dashed border-white/20" data-category="lang">
+<div class="h-10 w-10 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 text-lg mb-2">
+<i class="fa-solid fa-ellipsis"></i>
+</div>
+<span class="text-xs font-semibold text-white">and more</span>
+<span class="text-[10px] font-mono text-purple-400 mt-0.5">NumPy/Pandas</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TechnicalStackSection -->
+<!-- BEGIN: SelectedProjectsSection -->
+<section class="py-20 border-t border-white/5 relative bg-black" id="projects">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-12">
+<div>
+<div class="text-xs font-mono text-purple-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+<span class="w-6 h-px bg-purple-500"></span>
+            Featured Implementations
+          </div>
+<h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+            Selected Engineered Projects
+          </h2>
+</div>
+<a class="mt-3 sm:mt-0 inline-flex items-center gap-2 text-xs font-mono text-purple-300 hover:text-purple-200 hover:underline hover-github" href="https://github.com/rakshitahooda" rel="noopener noreferrer" target="_blank">
+<span class="">View All Repositories on GitHub</span>
+<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+</a>
+</div>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+<!-- PROJECT 1: KnowSphere AI -->
+<article class="glass-card rounded-2xl border border-white/10 flex flex-col justify-between overflow-hidden group hover:border-purple-500/50 transition-all cursor-pointer relative hover:-translate-y-0.5" onclick="window.open('https://github.com/rakshitahooda/knowsphere-ai', '_blank', 'noopener,noreferrer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('https://github.com/rakshitahooda/knowsphere-ai', '_blank', 'noopener,noreferrer');}" role="link" tabindex="0">
+<div class="p-6">
+<!-- Simulated App Top Visual: RAG Retrieval UI Mock -->
+<div class="w-full bg-black rounded-xl p-3.5 border border-white/10 mb-5 font-mono text-xs shadow-inner">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/5">
+<span class="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+<i class="fa-solid fa-cube text-purple-400"></i> KnowSphere AI
+                </span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-purple-900/40 text-purple-300 border border-purple-500/30">RAG Engine</span>
+</div>
+<!-- Mock Chat / Citation snippet -->
+<div class="space-y-2">
+<div class="bg-obsidian-850 p-2 rounded text-[11px] text-slate-400">
+<span class="text-purple-300 font-semibold">User:</span> Explain cosine decay in autoencoder loss?
+                </div>
+<div class="bg-purple-950/30 border border-purple-500/20 p-2 rounded text-[11px] text-slate-300">
+<div class="flex items-center justify-between text-[10px] text-purple-300 mb-1">
+<span class="">Source doc: [Paper_Sec_3.pdf]</span>
+<span class="">cosine_sim: 0.941</span>
+</div>
+                  "Learning rate gradually scales down, stabilizing reconstruction latent representations..."
+                </div>
+</div>
+</div>
+<!-- Project Meta Details -->
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-display font-bold text-white group-hover:text-purple-300 transition-colors"><a class="hover:underline hover-github" href="https://github.com/rakshitahooda/knowsphere-ai" onclick="event.stopPropagation()" rel="noopener noreferrer" target="_blank">KnowSphere AI</a></h3>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-500/30">
+                Full-Stack RAG
+              </span>
+</div>
+<p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+              Retrieval-augmented generation system for dense academic and legal documents. Features semantic chunking, ChromaDB vector indexing, and precise attribution citations to eliminate hallucinations.
+            </p>
+<!-- Tech Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">FastAPI</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">React</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">TypeScript</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-purple-300 border border-purple-500/20">ChromaDB</span>
+</div>
+</div>
+<!-- Card Footer Links -->
+<div class="px-6 py-3.5 bg-obsidian-900/60 border-t border-white/5 flex items-center justify-between text-xs">
+<a class="flex items-center gap-1.5 text-slate-300 hover:text-white font-mono hover-github" href="https://github.com/rakshitahooda/knowsphere-ai" onclick="event.stopPropagation()" rel="noopener noreferrer" target="_blank">
+<i class="fa-brands fa-github"></i>
+<span class="">GitHub Repo</span>
+</a>
+<span class="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Active Build
+            </span>
+</div>
+</article>
+<!-- PROJECT 2: Credit Card Fraud Detection -->
+<article class="glass-card rounded-2xl border border-white/10 flex flex-col justify-between overflow-hidden group hover:border-purple-400/50 transition-all cursor-pointer relative hover:-translate-y-0.5" onclick="window.open('https://github.com/rakshitahooda/credit-card-fraud-autoencoder', '_blank', 'noopener,noreferrer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('https://github.com/rakshitahooda/credit-card-fraud-autoencoder', '_blank', 'noopener,noreferrer');}" role="link" tabindex="0">
+<div class="p-6">
+<!-- Simulated App Top Visual: Anomaly Score Chart UI -->
+<div class="w-full bg-black rounded-xl p-3.5 border border-white/10 mb-5 font-mono text-xs shadow-inner">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/5">
+<span class="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+<i class="fa-solid fa-shield-halved text-purple-400"></i> Credit Card Anomaly Engine
+                </span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-500/30">Autoencoder</span>
+</div>
+<!-- Mini Bar Visualizer -->
+<div class="flex items-end gap-1.5 h-16 pt-2 px-1">
+<div class="w-1/7 bg-purple-900/40 h-3 rounded-t"></div>
+<div class="w-1/7 bg-purple-800/40 h-5 rounded-t"></div>
+<div class="w-1/7 bg-purple-900/40 h-4 rounded-t"></div>
+<div class="w-1/7 bg-purple-700/40 h-6 rounded-t"></div>
+<div class="w-1/7 bg-purple-900/40 h-3 rounded-t"></div>
+<!-- Anomaly Spike in vibrant purple -->
+<div class="w-1/7 bg-purple-400 h-14 rounded-t animate-pulse relative group/bar shadow-sm shadow-purple-500/50">
+<span class="absolute -top-4 -left-1 text-[9px] text-purple-300 font-bold">Flag</span>
+</div>
+<div class="w-1/7 bg-purple-900/40 h-4 rounded-t"></div>
+</div>
+<div class="flex justify-between text-[9px] text-slate-400 pt-1 border-t border-white/5">
+<span class="">TX_1001</span>
+<span class="">TX_1006 (Threshold: 0.85)</span>
+</div>
+</div>
+<!-- Project Meta Details -->
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-display font-bold text-white group-hover:text-purple-300 transition-colors"><a class="hover:underline hover-github" href="https://github.com/rakshitahooda/credit-card-fraud-autoencoder" onclick="event.stopPropagation()" rel="noopener noreferrer" target="_blank">Fraud Detection Engine</a></h3>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/50 text-purple-300 border border-purple-500/30">
+                ML Pipeline
+              </span>
+</div>
+<p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+              Unsupervised deep autoencoder network trained on highly imbalanced credit card transaction distributions. Automatically identifies fraudulent spikes via reconstruction loss divergence.
+            </p>
+<!-- Tech Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-purple-300 border border-purple-500/20">TensorFlow</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">Scikit-learn</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">Streamlit</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">Python</span>
+</div>
+</div>
+<!-- Card Footer Links -->
+<div class="px-6 py-3.5 bg-obsidian-900/60 border-t border-white/5 flex items-center justify-between text-xs">
+<a class="flex items-center gap-1.5 text-slate-300 hover:text-white font-mono hover-github" href="https://github.com/rakshitahooda/credit-card-fraud-autoencoder" onclick="event.stopPropagation()" rel="noopener noreferrer" target="_blank">
+<i class="fa-brands fa-github"></i>
+<span class="">GitHub Repo</span>
+</a>
+<span class="text-[11px] text-purple-300 font-mono flex items-center gap-1">
+              99.2% ROC-AUC
+            </span>
+</div>
+</article>
+<!-- PROJECT 3: Distributed Job Scheduling System -->
+<article class="glass-card rounded-2xl border border-white/10 flex flex-col justify-between overflow-hidden group hover:border-blue-500/50 transition-all cursor-pointer relative hover:-translate-y-0.5" onclick="window.open('https://github.com/rakshitahooda/job-scheduling-system', '_blank', 'noopener,noreferrer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('https://github.com/rakshitahooda/job-scheduling-system', '_blank', 'noopener,noreferrer');}" role="link" tabindex="0">
+<div class="p-6">
+<!-- Simulated App Top Visual: Gantt Chart Simulation UI -->
+<div class="w-full bg-black rounded-xl p-3.5 border border-white/10 mb-5 font-mono text-xs shadow-inner">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/5">
+<span class="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+<i class="fa-solid fa-list-check text-blue-400"></i> Job Scheduling Dispatcher
+                </span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-blue-950/40 text-blue-300 border border-blue-500/30">Algorithms</span>
+</div>
+<!-- Gantt Visual Bars -->
+<div class="space-y-1.5 py-1 text-[10px]">
+<div class="flex items-center gap-2">
+<span class="w-6 text-slate-400">J1</span>
+<div class="flex-1 bg-obsidian-900 rounded h-4 overflow-hidden flex">
+<div class="w-2/5 bg-purple-600 flex items-center justify-center text-white text-[9px]">Worker 1</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-6 text-slate-400">J2</span>
+<div class="flex-1 bg-obsidian-900 rounded h-4 overflow-hidden flex">
+<div class="w-1/4"></div>
+<div class="w-3/5 bg-blue-500 flex items-center justify-center text-white text-[9px]">Worker 2</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-6 text-slate-400">J3</span>
+<div class="flex-1 bg-obsidian-900 rounded h-4 overflow-hidden flex">
+<div class="w-1/2"></div>
+<div class="w-1/3 bg-purple-500 text-white font-bold flex items-center justify-center text-[9px]">Prioritized</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Meta Details -->
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-display font-bold text-white group-hover:text-blue-300 transition-colors"><a class="hover:underline hover-github" href="https://github.com/rakshitahooda/job-scheduling-system" onclick="event.stopPropagation()" rel="noopener noreferrer" target="_blank">Job Scheduling System</a></h3>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-950/50 text-blue-300 border border-blue-500/30">
+                Core Systems
+              </span>
+</div>
+<p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+              Concurrency and priority-driven task execution simulator. Employs non-preemptive priority heuristics, starvation prevention, and automated Gantt chart visualization with comprehensive stress test suites.
+            </p>
+<!-- Tech Badges -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">Python</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">Algorithms</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-blue-300 border border-blue-500/20">Data Structures</span>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-obsidian-850 text-slate-300 border border-white/5">Visualization</span>
+</div>
+</div>
+<!-- Card Footer Links -->
+<div class="px-6 py-3.5 bg-obsidian-900/60 border-t border-white/5 flex items-center justify-between text-xs">
+<a class="flex items-center gap-1.5 text-slate-300 hover:text-white font-mono hover-github" href="https://github.com/rakshitahooda/job-scheduling-system" onclick="event.stopPropagation()" rel="noopener noreferrer" target="_blank">
+<i class="fa-brands fa-github"></i>
+<span class="">GitHub Repo</span>
+</a>
+<span class="text-[11px] text-blue-400 font-mono flex items-center gap-1">
+              Zero Starvation
+            </span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: SelectedProjectsSection -->
+<!-- BEGIN: ExperienceAndLearningSection -->
+<section class="py-16 border-t border-white/5 bg-black" id="experience">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Experience & Projects Trajectory -->
+<div class="glass-card rounded-2xl p-6 sm:p-8">
+<div class="flex items-center gap-3 mb-6">
+<div class="h-9 w-9 rounded-lg bg-purple-900/40 border border-purple-500/40 flex items-center justify-center text-purple-300">
+<i class="fa-solid fa-laptop-code text-sm"></i>
+</div>
+<div>
+<h3 class="text-lg font-display font-bold text-white">Practical Project Experience</h3>
+<p class="text-xs text-slate-400">Engineering from system design to local deployment</p>
+</div>
+</div>
+<div class="space-y-6 border-l border-white/10 pl-4 ml-2">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-purple-400 border-2 border-black"></div>
+<span class="text-[11px] font-mono text-purple-300 block">2023 — Present</span>
+<h4 class="text-sm font-bold text-white mt-0.5">Applied ML &amp; System Architectures</h4>
+<p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Spearheading full-stack ML workflows: data preprocessing, vector retrieval integration, and benchmark suites for precision/recall validation under noisy input distributions.
+              </p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-purple-400 border-2 border-black"></div>
+<span class="text-[11px] font-mono text-purple-400 block">CSE Curriculum Milestones</span>
+<h4 class="text-sm font-bold text-white mt-0.5">Computer Science &amp; Engineering</h4>
+<p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                Core coursework in Operating Systems, Database Management Systems, Computer Networks, and Discrete Mathematics with emphasis on algorithmic efficiency.
+              </p>
+</div>
+</div>
+</div>
+<!-- Continuous Learning & Active Research -->
+<div class="glass-card rounded-2xl p-6 sm:p-8">
+<div class="flex items-center gap-3 mb-6">
+<div class="h-9 w-9 rounded-lg bg-purple-950/60 border border-purple-500/40 flex items-center justify-center text-purple-300">
+<i class="fa-solid fa-graduation-cap text-sm"></i>
+</div>
+<div>
+<h3 class="text-lg font-display font-bold text-white">Continuous Exploration &amp; Focus</h3>
+<p class="text-xs text-slate-400">Active technical readings and target competencies</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+<div class="p-3 rounded-xl bg-obsidian-850 border border-white/5">
+<div class="text-purple-300 font-mono font-semibold mb-1 flex items-center gap-1.5">
+<i class="fa-solid fa-book-bookmark text-xs"></i> LLM Agent Architectures
+              </div>
+<p class="text-slate-400 text-[11px]">
+                Investigating structured function calling, self-correction critique loops, and graph-based retrieval contexts.
+              </p>
+</div>
+<div class="p-3 rounded-xl bg-obsidian-850 border border-white/5">
+<div class="text-purple-300 font-mono font-semibold mb-1 flex items-center gap-1.5">
+<i class="fa-solid fa-microchip text-xs"></i> Model Quantization
+              </div>
+<p class="text-slate-400 text-[11px]">
+                Exploring 4-bit / 8-bit inference optimization on consumer hardware using ONNX runtime and TensorRT fundamentals.
+              </p>
+</div>
+<div class="p-3 rounded-xl bg-obsidian-850 border border-white/5">
+<div class="text-blue-300 font-mono font-semibold mb-1 flex items-center gap-1.5">
+<i class="fa-solid fa-cubes text-xs"></i> High-Throughput APIs
+              </div>
+<p class="text-slate-400 text-[11px]">
+                Benchmarking asynchronous request handling and non-blocking background workers with Redis and Celery.
+              </p>
+</div>
+<div class="p-3 rounded-xl bg-obsidian-850 border border-white/5">
+<div class="text-emerald-300 font-mono font-semibold mb-1 flex items-center gap-1.5">
+<i class="fa-solid fa-award text-xs"></i> Open Science
+              </div>
+<p class="text-slate-400 text-[11px]">
+                Reproducing paper benchmarks and contributing clear documentation to developer open-source communities.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ExperienceAndLearningSection -->
+<!-- BEGIN: LetIsConnectAndFooter -->
+<footer class="pt-16 pb-12 border-t border-white/5 relative bg-black" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Connect Banner -->
+<div class="glass-card rounded-2xl p-8 sm:p-10 mb-14 relative overflow-hidden border border-purple-500/20">
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+<div>
+<h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
+              Let’s build something remarkable.
+            </h2>
+<p class="text-slate-400 text-sm sm:text-base max-w-xl mt-2 leading-relaxed">
+              Whether you are hiring for machine learning engineering internships, need a collaborator on intelligent tools, or simply want to chat systems design—my inbox is open.
+            </p>
+</div>
+<!-- Direct Actions -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<button class="px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md shadow-purple-600/30 cursor-pointer hover-mail" id="copyEmailMainBtn">
+<i class="fa-regular fa-copy" id="copyEmailMainIcon"></i>
+<span class="" id="copyEmailMainLabel">Copy: Rakshita.code@gmail.com</span>
+</button>
+<a class="px-5 py-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors hover-mail" href="mailto:Rakshita.code@gmail.com?subject=Opportunity%20%2F%20Collaboration%20with%20Rakshita%20Hooda%20-%20AI%2FML%20Engineering&amp;body=Hi%20Rakshita%2C%0A%0AI%20came%20across%20your%20AI%2FML%20portfolio%20and%20was%20really%20impressed%20by%20your%20projects%20(RAG%20architectures%2C%20anomaly%20detection%20pipelines%2C%20and%20high-performance%20inference).%0A%0AI%20would%20love%20to%20connect%20with%20you%20regarding%3A%0A%5B%20%5D%20Internship%20%2F%20Full-time%20AI%2FML%20Engineering%20Role%0A%5B%20%5D%20Project%20Collaboration%20%2F%20Research%0A%5B%20%5D%20Tech%20Chat%20%2F%20Mentorship%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%20%2F%20Team%5D">
+<i class="fa-solid fa-paper-plane text-xs text-purple-400"></i>
+<span class="">Send Email Directly</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Navigation & Copyright Info Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4 pt-6 border-t border-white/5">
+<div class="flex items-center gap-2">
+<span class="font-display font-bold text-white">&lt;/&gt; Rakshita Hooda</span>
+<span class="">© <span class="" id="currentYear">2026</span> — Crafted with precision &amp; Tailwind CSS.</span>
+</div>
+<div class="flex items-center gap-4 text-sm">
+<a class="hover:text-purple-300 transition-colors hover-mail" href="mailto:Rakshita.code@gmail.com?subject=Opportunity%20%2F%20Collaboration%20with%20Rakshita%20Hooda%20-%20AI%2FML%20Engineering&amp;body=Hi%20Rakshita%2C%0A%0AI%20came%20across%20your%20AI%2FML%20portfolio%20and%20was%20really%20impressed%20by%20your%20projects%20(RAG%20architectures%2C%20anomaly%20detection%20pipelines%2C%20and%20high-performance%20inference).%0A%0AI%20would%20love%20to%20connect%20with%20you%20regarding%3A%0A%5B%20%5D%20Internship%20%2F%20Full-time%20AI%2FML%20Engineering%20Role%0A%5B%20%5D%20Project%20Collaboration%20%2F%20Research%0A%5B%20%5D%20Tech%20Chat%20%2F%20Mentorship%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%20%2F%20Team%5D" title="Email">
+<i class="fa-regular fa-envelope"></i>
+</a>
+<a class="hover:text-white transition-colors hover-github" href="https://github.com/rakshitahooda" rel="noopener noreferrer" target="_blank" title="GitHub">
+<i class="fa-brands fa-github"></i>
+</a>
+<a class="hover:text-[#0A66C2] transition-colors hover-linkedin" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+<i class="fa-brands fa-linkedin"></i>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: LetIsConnectAndFooter -->
+<!-- BEGIN: CustomNotificationToast -->
+<div aria-atomic="true" aria-live="polite" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none toast-hidden" id="copyToast" role="status">
+<div class="bg-[#0c0c12]/95 border border-[#c084fc]/40 backdrop-blur-xl px-5 py-3.5 rounded-2xl shadow-[0_12px_40px_rgba(168,85,247,0.25)] flex items-center gap-3.5">
+<!-- Glowing checkmark status icon badge -->
+<div class="h-9 w-9 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center flex-shrink-0 shadow-[0_0_15px_rgba(192,132,252,0.3)]">
+<svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+<!-- Copy text details hierarchy -->
+<div class="flex flex-col text-left">
+<span class="text-sm font-medium text-white tracking-wide">Copied to clipboard!</span>
+<span class="font-mono text-xs text-neutral-400">Rakshita.code@gmail.com</span>
+</div>
+</div>
+</div>
+<!-- END: CustomNotificationToast -->
+<!-- BEGIN: InteractiveEngineerDossierModal -->
+<!-- Interactive Portrait & Engineer Dossier Modal Overlay (Hidden by default, triggered via button) -->
+<div aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-all duration-300" id="engineerModal" role="dialog">
+<div class="glass-card w-full max-w-2xl rounded-2xl border border-purple-500/40 p-6 sm:p-8 shadow-2xl relative bg-obsidian-900/95 transform transition-transform duration-300 max-h-[90vh] overflow-y-auto scale-100">
+<!-- Close Button -->
+<button aria-label="Close Profile Modal" class="absolute top-4 right-4 h-8 w-8 rounded-lg bg-obsidian-850 border border-white/10 text-slate-400 hover:text-white hover:border-white/30 flex items-center justify-center transition-colors cursor-pointer" id="closeModalBtn">
+<i class="fa-solid fa-xmark text-sm"></i>
+</button>
+<!-- Modal Header / Identity -->
+<div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-6 border-b border-white/10">
+<!-- Profile Avatar with Cyber Halo -->
+<div class="relative group">
+<div class="h-20 w-20 rounded-2xl bg-gradient-to-tr from-purple-600 via-fuchsia-400 to-purple-300 p-0.5 shadow-lg shadow-purple-600/20">
+<div class="h-full w-full bg-black rounded-2xl flex items-center justify-center font-display font-extrabold text-2xl text-purple-300"><img alt="Rakshita Hooda" class="w-full h-full object-cover object-top rounded-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxpl5SYhlGkLjbPpbFdWAguA3DdDQR7l4-fjvmjJwPScUsfysIgPrk_ij05i9WOV1mOhKsPragbfuR6fltKh0bKLNsejiThg4CgyDxS9sGwFl5hmfdq0XQo67I2vILFBudVeYZnrPQ4AHf23Mvhi4As8xizaTW4ecnIQRwjfrtHqeCsZbDstGa1Dukh2rWzXA2PqwBYjLhklvTWLXTHt2MgEkM_KrEJ2fKpCaR0hs70ZTV5STzce6Q"></div>
+</div>
+<span class="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-500 border-2 border-black" title="Online and Ready"></span>
+</div>
+<!-- Name & Badges -->
+<div class="text-center sm:text-left flex-1">
+<div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+<h3 class="text-2xl font-display font-bold text-white" id="modalTitle">Rakshita Hooda</h3>
+<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-500/40">In ShortCSE Major</span>
+</div>
+<p class="text-xs font-mono text-purple-300 mb-2">Applied AI/ML Systems · Deep Learning · Latency Engineering</p>
+</div>
+</div>
+<!-- Interactive Tab Controls -->
+<div class="flex items-center gap-2 mt-5 mb-4 border-b border-white/5 pb-2 text-xs font-mono">
+<button class="px-3 py-1.5 rounded-lg font-medium transition-colors bg-purple-600 text-white" id="tabBioBtn">Core Bio</button>
+<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabCompetencyBtn">Competencies</button>
+<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabQuickFactsBtn">Quick Info</button>
+</div>
+<!-- Tab Content Area -->
+<div class="space-y-3 text-xs text-slate-300 leading-relaxed" id="tabContentBio">
+<div class="p-3.5 rounded-xl bg-black border border-white/5">
+<span class="font-bold text-white block mb-1 text-sm font-display">Engineering Dossier Overview</span>
+<p class="text-slate-400 mb-2">
+            Rakshita is a Computer Science &amp; Engineering undergraduate committed to building high-value machine learning systems that address real user constraints. Her primary domains involve document intelligence (RAG pipelines with citation auditing) and transactional safety (unsupervised autoencoders for fraud detection).
+          </p>
+<div class="grid grid-cols-2 gap-2 text-[11px] font-mono text-purple-300">
+<div class="">• Primary Language: Python 3.11+</div>
+<div class="">• Focus: Vector DBs &amp; Deep Learning</div>
+<div class="">• Paradigm: Clean Code &amp; Test Coverage</div>
+<div class="">• Availability: Summer / Fall 2025 Internships</div>
+</div>
+</div>
+</div>
+<div class="space-y-2.5 text-xs text-slate-300 hidden" id="tabContentCompetency">
+<div class="p-3.5 rounded-xl bg-black border border-white/5 space-y-2">
+<div class="flex justify-between items-center text-[11px]">
+<span class="font-mono text-white">Machine Learning &amp; Deep Learning (PyTorch, TF)</span>
+<span class="text-purple-400 font-bold">Advanced</span>
+</div>
+<div class="w-full bg-obsidian-850 h-1.5 rounded-full overflow-hidden">
+<div class="bg-purple-500 h-full rounded-full" style="width: 90%"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] pt-1">
+<span class="font-mono text-white">RAG &amp; Vector Embeddings (ChromaDB, LangChain)</span>
+<span class="text-purple-300 font-bold">Proficient</span>
+</div>
+<div class="w-full bg-obsidian-850 h-1.5 rounded-full overflow-hidden">
+<div class="bg-purple-500 h-full rounded-full" style="width: 85%"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] pt-1">
+<span class="font-mono text-white">Backend Infrastructure (FastAPI, Docker, SQL)</span>
+<span class="text-blue-300 font-bold">Proficient</span>
+</div>
+<div class="w-full bg-obsidian-850 h-1.5 rounded-full overflow-hidden">
+<div class="bg-blue-500 h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<div class="space-y-2 text-xs hidden" id="tabContentQuickFacts">
+<div class="p-3.5 rounded-xl bg-black border border-white/5 space-y-2 font-mono text-[11px] text-slate-300"><p class=""><span class="text-purple-400">&gt; Location:</span> India (Open to Remote &amp; Global Relocation)</p>
+<p class=""><span class="text-purple-300">&gt; Primary Email:</span> Rakshita.code@gmail.com</p>
+<p class=""><span class="text-blue-400">&gt; GitHub:</span> github.com/rakshitahooda</p>
+<p class=""><span class="text-emerald-400">&gt; Work Ethic:</span> Async-first, documented PRs, fast learner</p></div>
+</div>
+<!-- Modal Footer -->
+<div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+<a class="px-4 py-2 rounded-lg bg-purple-600 text-white font-bold hover:bg-purple-500 transition-colors flex items-center gap-1.5 hover-mail" href="mailto:Rakshita.code@gmail.com?subject=Opportunity%20%2F%20Collaboration%20with%20Rakshita%20Hooda%20-%20AI%2FML%20Engineering&amp;body=Hi%20Rakshita%2C%0A%0AI%20came%20across%20your%20AI%2FML%20portfolio%20and%20was%20really%20impressed%20by%20your%20projects%20(RAG%20architectures%2C%20anomaly%20detection%20pipelines%2C%20and%20high-performance%20inference).%0A%0AI%20would%20love%20to%20connect%20with%20you%20regarding%3A%0A%5B%20%5D%20Internship%20%2F%20Full-time%20AI%2FML%20Engineering%20Role%0A%5B%20%5D%20Project%20Collaboration%20%2F%20Research%0A%5B%20%5D%20Tech%20Chat%20%2F%20Mentorship%0A%0ALooking%20forward%20to%20hearing%20from%20you!%0A%0ABest%20regards%2C%0A%5BYour%20Name%20%2F%20Team%5D">
+<i class="fa-regular fa-paper-plane"></i>
+<span class="">Invite to Interview</span>
+</a>
+<button class="px-4 py-2 rounded-lg bg-obsidian-850 border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer" id="modalCloseBottomBtn">
+          Close Dossier
+        </button>
+</div>
+</div>
+</div>
+<!-- END: InteractiveEngineerDossierModal -->
+<!-- BEGIN: ClientInteractivityScripts -->
+<script data-purpose="portfolio-interactions">
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 0. Smooth Navigation Scroll Mechanics with Header Offset Handling
+      // =========================================================================
+      const siteHeader = document.getElementById('siteHeader');
+      const getHeaderOffset = () => {
+        return siteHeader ? siteHeader.offsetHeight + 16 : 80;
+      };
+
+      const smoothScrollToTarget = (targetId) => {
+        if (!targetId || targetId === '#home' || targetId === '#' || targetId === 'home') {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          return;
+        }
+
+        const idClean = targetId.startsWith('#') ? targetId.slice(1) : targetId;
+        const targetElement = document.getElementById(idClean);
+
+        if (targetElement) {
+          const headerOffset = getHeaderOffset();
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: Math.max(0, offsetPosition),
+            behavior: 'smooth'
+          });
+        }
+      };
+
+      // Attach listener to all navigation and hero in-page links
+      const scrollLinks = document.querySelectorAll('.nav-scroll-link');
+      scrollLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            smoothScrollToTarget(href);
+            // Optionally update history URL without jumping
+            if (history.pushState) {
+              history.pushState(null, null, href);
+            }
+          }
+        });
+      });
+
+      // Brand logo link to scroll smoothly to top
+      const brandLogoLink = document.getElementById('brandLogoLink');
+      if (brandLogoLink) {
+        brandLogoLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (history.pushState) {
+            history.pushState(null, null, '#home');
+          }
+        });
+      }
+
+      // =========================================================================
+      // 1. Interactive Hero Constellation Particle System Canvas
+      // =========================================================================
+      const canvas = document.getElementById('particle-canvas');
+      const heroSection = document.getElementById('home');
+
+      if (canvas && heroSection) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let animationFrameId = null;
+
+        const updateDimensions = () => {
+          width = canvas.width = heroSection.clientWidth || window.innerWidth;
+          height = canvas.height = heroSection.clientHeight || 650;
+        };
+        updateDimensions();
+
+        // High-density nodes (70-90 particles)
+        const particleCount = Math.floor(Math.min(90, Math.max(70, (width * height) / 8500)));
+
+        const colorPalettes = [
+          { r: 216, g: 180, b: 254 }, // soft lilac (#d8b4fe)
+          { r: 192, g: 132, b: 252 }, // vibrant lavender (#c084fc)
+          { r: 255, g: 255, b: 255 }  // crisp luminous white (#ffffff)
+        ];
+
+        let mouse = {
+          x: -9999,
+          y: -9999,
+          active: false,
+          radius: 130 // Proximity interaction radius
+        };
+
+        class ConstellationNode {
+          constructor() {
+            this.init(true);
+          }
+
+          init(randomInitial = false) {
+            this.x = randomInitial ? Math.random() * width : Math.random() * width;
+            this.y = randomInitial ? Math.random() * height : Math.random() * height;
+            // Delicate ambient drift velocity
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 0.25 + Math.random() * 0.45;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed;
+            this.targetVx = this.vx;
+            this.targetVy = this.vy;
+
+            // Base radius and pulse characteristics
+            this.baseRadius = 1.0 + Math.random() * 1.6;
+            this.radius = this.baseRadius;
+            this.pulsePhase = Math.random() * Math.PI * 2;
+            this.pulseSpeed = 0.015 + Math.random() * 0.025;
+
+            // Opacity bounds between 0.25 and 0.75
+            this.minOpacity = 0.25 + Math.random() * 0.15;
+            this.maxOpacity = 0.65 + Math.random() * 0.15;
+            this.opacity = this.minOpacity;
+
+            // Color choice
+            this.color = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
+          }
+
+          update() {
+            // Pulsing node size and luminosity
+            this.pulsePhase += this.pulseSpeed;
+            const sine = (Math.sin(this.pulsePhase) + 1) / 2;
+            this.radius = this.baseRadius + sine * 0.7;
+            this.opacity = this.minOpacity + sine * (this.maxOpacity - this.minOpacity);
+
+            // Subtle elastic repulsion from mouse cursor
+            if (mouse.active) {
+              const dx = this.x - mouse.x;
+              const dy = this.y - mouse.y;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < mouse.radius && dist > 0.01) {
+                const force = (mouse.radius - dist) / mouse.radius;
+                const pushAngle = Math.atan2(dy, dx);
+                // Elastic push
+                this.vx += Math.cos(pushAngle) * force * 0.4;
+                this.vy += Math.sin(pushAngle) * force * 0.4;
+              }
+            }
+
+            // Smooth damping back toward natural ambient drift speed
+            this.vx += (this.targetVx - this.vx) * 0.025;
+            this.vy += (this.targetVy - this.vy) * 0.025;
+
+            // Coordinate progression
+            this.x += this.vx;
+            this.y += this.vy;
+
+            // Wrap coordinates seamlessly around canvas bounds
+            if (this.x < -10) this.x = width + 10;
+            else if (this.x > width + 10) this.x = -10;
+            if (this.y < -10) this.y = height + 10;
+            else if (this.y > height + 10) this.y = -10;
+          }
+
+          draw(ctx) {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${this.opacity.toFixed(3)})`;
+            ctx.shadowBlur = 9;
+            ctx.shadowColor = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, 0.75)`;
+            ctx.fill();
+            ctx.shadowBlur = 0; // reset
+          }
+        }
+
+        // Initialize particle array
+        const particles = [];
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new ConstellationNode());
+        }
+
+        // Global mouse position tracking across hero section
+        const handleMouseMove = (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          const clientX = e.clientX;
+          const clientY = e.clientY;
+
+          // Check if cursor is over or near the hero section
+          if (
+            clientX >= rect.left - 40 &&
+            clientX <= rect.right + 40 &&
+            clientY >= rect.top - 40 &&
+            clientY <= rect.bottom + 40
+          ) {
+            mouse.x = clientX - rect.left;
+            mouse.y = clientY - rect.top;
+            mouse.active = true;
+          } else {
+            mouse.active = false;
+          }
+        };
+
+        window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+        heroSection.addEventListener('mouseleave', () => {
+          mouse.active = false;
+          mouse.x = -9999;
+          mouse.y = -9999;
+        }, { passive: true });
+
+        // Touch event support for responsive interaction
+        heroSection.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) {
+            const rect = heroSection.getBoundingClientRect();
+            mouse.x = e.touches[0].clientX - rect.left;
+            mouse.y = e.touches[0].clientY - rect.top;
+            mouse.active = true;
+          }
+        }, { passive: true });
+
+        heroSection.addEventListener('touchend', () => {
+          mouse.active = false;
+          mouse.x = -9999;
+          mouse.y = -9999;
+        }, { passive: true });
+
+        // Reliable resize handler
+        let resizeDebounce = null;
+        window.addEventListener('resize', () => {
+          if (resizeDebounce) clearTimeout(resizeDebounce);
+          resizeDebounce = setTimeout(() => {
+            updateDimensions();
+          }, 80);
+        }, { passive: true });
+
+        // Animation Loop
+        const maxProximity = 108; // 100 - 110px constellation distance threshold
+        const renderLoop = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          // 1. Constellation interconnect lines between nearby particles
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.hypot(dx, dy);
+
+              if (dist < maxProximity) {
+                const factor = 1 - dist / maxProximity;
+                const alpha = factor * 0.22;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(192, 132, 252, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 0.65;
+                ctx.stroke();
+              }
+            }
+
+            // 2. Interactive dynamic glowing lines from mouse to nearby particles
+            if (mouse.active) {
+              const mDx = particles[i].x - mouse.x;
+              const mDy = particles[i].y - mouse.y;
+              const mDist = Math.hypot(mDx, mDy);
+
+              if (mDist < mouse.radius) {
+                const mouseFactor = 1 - mDist / mouse.radius;
+                const mAlpha = mouseFactor * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = `rgba(216, 180, 254, ${mAlpha.toFixed(3)})`;
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+              }
+            }
+          }
+
+          // 3. Update & render particles
+          for (let i = 0; i < particles.length; i++) {
+            particles[i].update();
+            particles[i].draw(ctx);
+          }
+
+          animationFrameId = requestAnimationFrame(renderLoop);
+        };
+
+        renderLoop();
+      }
+
+      // =========================================================================
+      // 2. SUNGLASSES EASTER EGG ON 'oo' IN "Hooda" (INSTANT HOVER & EXIT)
+      // =========================================================================
+      const ooTrigger = document.getElementById('hooda-oo-trigger');
+      const easterEggGlasses = document.getElementById('easterEggGlasses');
+
+      if (ooTrigger && easterEggGlasses) {
+        // INSTANT show on mouseenter - No delay
+        ooTrigger.addEventListener('mouseenter', () => {
+          easterEggGlasses.classList.remove('dismissing');
+          easterEggGlasses.classList.add('active');
+        });
+
+        // Smooth hide on mouseleave
+        ooTrigger.addEventListener('mouseleave', () => {
+          if (easterEggGlasses.classList.contains('active')) {
+            easterEggGlasses.classList.remove('active');
+            easterEggGlasses.classList.add('dismissing');
+            setTimeout(() => {
+              easterEggGlasses.classList.remove('dismissing');
+            }, 220);
+          }
+        });
+      }
+
+      // =========================================================================
+      // 3. Holographic Portrait Frame 3D Perspective Tilt on Mouse Movement
+      // =========================================================================
+      const hologramCard = document.getElementById('hologramCard');
+      if (hologramCard) {
+        hologramCard.addEventListener('mousemove', (e) => {
+          const rect = hologramCard.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          
+          const rotateY = (x / (rect.width / 2)) * 12;
+          const rotateX = -(y / (rect.height / 2)) * 12;
+
+          hologramCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        hologramCard.addEventListener('mouseleave', () => {
+          hologramCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      }
+
+      // =========================================================================
+      // 4. Pointer Tracker for the Spotlight Gradient in "Rakshita Hooda"
+      // =========================================================================
+      const heroCard = document.getElementById('heroNameCard');
+      const reactiveText = document.getElementById('reactiveNameText');
+
+      if (reactiveText) {
+        let currentX = 50;
+        let currentY = 50;
+        let targetX = 50;
+        let targetY = 50;
+        let isAnimating = false;
+
+        const updateStyles = () => {
+          currentX += (targetX - currentX) * 0.15;
+          currentY += (targetY - currentY) * 0.15;
+
+          reactiveText.style.setProperty('--mouse-x', `${currentX.toFixed(2)}%`);
+          reactiveText.style.setProperty('--mouse-y', `${currentY.toFixed(2)}%`);
+
+          if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+            requestAnimationFrame(updateStyles);
+          } else {
+            isAnimating = false;
+          }
+        };
+
+        const queueUpdate = (clientX, clientY) => {
+          const rect = reactiveText.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const distance = Math.hypot(clientX - centerX, clientY - centerY);
+
+          const activationRadius = 260;
+          if (distance < activationRadius) {
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            targetX = Math.max(-20, Math.min(120, (x / rect.width) * 100));
+            targetY = Math.max(-20, Math.min(120, (y / rect.height) * 100));
+          } else {
+            targetX = 50;
+            targetY = 50;
+          }
+
+          if (!isAnimating) {
+            isAnimating = true;
+            requestAnimationFrame(updateStyles);
+          }
+        };
+
+        if (heroCard) {
+          heroCard.addEventListener('mousemove', (e) => {
+            queueUpdate(e.clientX, e.clientY);
+          }, { passive: true });
+
+          heroCard.addEventListener('mouseleave', () => {
+            targetX = 50;
+            targetY = 50;
+            if (!isAnimating) {
+              isAnimating = true;
+              requestAnimationFrame(updateStyles);
+            }
+          }, { passive: true });
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          const rect = reactiveText.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const distance = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+
+          if (distance < 260) {
+            queueUpdate(e.clientX, e.clientY);
+          }
+        }, { passive: true });
+      }
+
+      // =========================================================================
+      // 5. Dynamic Year
+      // =========================================================================
+      const currentYearEl = document.getElementById('currentYear');
+      if (currentYearEl) {
+        currentYearEl.textContent = new Date().getFullYear();
+      }
+
+      // =========================================================================
+      // 6. Engineer Dossier Modal Mechanics
+      // =========================================================================
+      const engineerModal = document.getElementById('engineerModal');
+      const openModalBtn = document.getElementById('openModalBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalCloseBottomBtn = document.getElementById('modalCloseBottomBtn');
+
+      function openModal() {
+        if (!engineerModal) return;
+        engineerModal.classList.remove('opacity-0', 'pointer-events-none');
+        const modalContainer = engineerModal.querySelector('div');
+        if (modalContainer) {
+          modalContainer.classList.remove('scale-95');
+          modalContainer.classList.add('scale-100');
+        }
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        if (!engineerModal) return;
+        engineerModal.classList.add('opacity-0', 'pointer-events-none');
+        const modalContainer = engineerModal.querySelector('div');
+        if (modalContainer) {
+          modalContainer.classList.remove('scale-100');
+          modalContainer.classList.add('scale-95');
+        }
+        document.body.style.overflow = '';
+      }
+
+      if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (modalCloseBottomBtn) modalCloseBottomBtn.addEventListener('click', closeModal);
+
+      if (engineerModal) {
+        engineerModal.addEventListener('click', (e) => {
+          if (e.target === engineerModal) {
+            closeModal();
+          }
+        });
+      }
+
+      // Tab controls
+      const tabBioBtn = document.getElementById('tabBioBtn');
+      const tabCompetencyBtn = document.getElementById('tabCompetencyBtn');
+      const tabQuickFactsBtn = document.getElementById('tabQuickFactsBtn');
+      
+      const tabContentBio = document.getElementById('tabContentBio');
+      const tabContentCompetency = document.getElementById('tabContentCompetency');
+      const tabContentQuickFacts = document.getElementById('tabContentQuickFacts');
+
+      function switchModalTab(activeBtn, activeContent) {
+        [tabBioBtn, tabCompetencyBtn, tabQuickFactsBtn].forEach(btn => {
+          if (btn) {
+            btn.classList.remove('bg-purple-600', 'text-white');
+            btn.classList.add('text-slate-400');
+          }
+        });
+
+        [tabContentBio, tabContentCompetency, tabContentQuickFacts].forEach(content => {
+          if (content) content.classList.add('hidden');
+        });
+
+        if (activeBtn) {
+          activeBtn.classList.add('bg-purple-600', 'text-white');
+          activeBtn.classList.remove('text-slate-400');
+        }
+        if (activeContent) {
+          activeContent.classList.remove('hidden');
+        }
+      }
+
+      if (tabBioBtn) tabBioBtn.addEventListener('click', () => switchModalTab(tabBioBtn, tabContentBio));
+      if (tabCompetencyBtn) tabCompetencyBtn.addEventListener('click', () => switchModalTab(tabCompetencyBtn, tabContentCompetency));
+      if (tabQuickFactsBtn) tabQuickFactsBtn.addEventListener('click', () => switchModalTab(tabQuickFactsBtn, tabContentQuickFacts));
+
+      // =========================================================================
+      // 7. Copy-to-Clipboard & Custom AMOLED Notification Toast
+      // =========================================================================
+      const copyEmailQuickBtn = document.getElementById('copyEmailQuickBtn');
+      const quickCopyLabel = document.getElementById('quickCopyLabel');
+      const quickCopyIcon = document.getElementById('quickCopyIcon');
+      const copyEmailMainBtn = document.getElementById('copyEmailMainBtn');
+      const copyEmailMainLabel = document.getElementById('copyEmailMainLabel');
+      const copyEmailMainIcon = document.getElementById('copyEmailMainIcon');
+      const copyToast = document.getElementById('copyToast');
+      const targetEmail = "Rakshita.code@gmail.com";
+      let toastTimeout = null;
+
+      function triggerToast() {
+        if (!copyToast) return;
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+          toastTimeout = null;
+        }
+
+        copyToast.classList.remove('toast-hidden');
+        copyToast.classList.add('toast-visible');
+
+        toastTimeout = setTimeout(() => {
+          copyToast.classList.remove('toast-visible');
+          copyToast.classList.add('toast-hidden');
+          toastTimeout = null;
+        }, 2800);
+      }
+
+      function executeCopy(buttonLabelEl, buttonIconEl, originalLabelText) {
+        navigator.clipboard.writeText(targetEmail).then(() => {
+          triggerToast();
+          if (buttonLabelEl) buttonLabelEl.textContent = "Copied!";
+          if (buttonIconEl) {
+            buttonIconEl.className = "fa-solid fa-check text-emerald-400";
+          }
+          setTimeout(() => {
+            if (buttonLabelEl) buttonLabelEl.textContent = originalLabelText;
+            if (buttonIconEl) {
+              buttonIconEl.className = "fa-regular fa-copy";
+            }
+          }, 2400);
+        }).catch(() => {
+          triggerToast();
+          if (buttonLabelEl) buttonLabelEl.textContent = "Copied!";
+          setTimeout(() => {
+            if (buttonLabelEl) buttonLabelEl.textContent = originalLabelText;
+          }, 2400);
+        });
+      }
+
+      if (copyEmailQuickBtn) {
+        copyEmailQuickBtn.addEventListener('click', () => {
+          executeCopy(quickCopyLabel, quickCopyIcon, "Copy Email");
+        });
+      }
+
+      if (copyEmailMainBtn) {
+        copyEmailMainBtn.addEventListener('click', () => {
+          executeCopy(copyEmailMainLabel, copyEmailMainIcon, "Copy: Rakshita.code@gmail.com");
+        });
+      }
+
+      // =========================================================================
+      // 8. Tech Stack Filter Mechanics
+      // =========================================================================
+      const filterButtons = document.querySelectorAll('.stack-filter-btn');
+      const techItems = document.querySelectorAll('.tech-item');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-purple-600', 'text-white');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.add('bg-purple-600', 'text-white');
+          btn.classList.remove('text-slate-400');
+
+          const filterCategory = btn.getAttribute('data-filter');
+
+          techItems.forEach(item => {
+            const itemCat = item.getAttribute('data-category');
+            if (filterCategory === 'all' || itemCat === filterCategory) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+
+    });
+  </script>
+<!-- END: ClientInteractivityScripts -->
+
+
+</body></html>
