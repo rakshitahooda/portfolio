@@ -29,6 +29,7 @@ The page loads fonts, icons and the Tailwind CSS CDN, so an internet connection 
 
 ```text
 portfolio/
+├── .gitignore   OS and editor noise
 └── index.html   complete single-file page: markup, styles and scripts
 ```
 
