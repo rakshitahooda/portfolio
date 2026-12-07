@@ -1,0 +1,22 @@
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check page structure
+        run: |
+          python -c "from html.parser import HTMLParser; HTMLParser().feed(open('index.html', encoding='utf-8').read()); print('HTML parsed OK')"
+          for anchor in home about tech-stack projects experience contact; do grep -q "id=\"$anchor\"" index.html || { echo "missing anchor $anchor"; exit 1; }; done
+          grep -q 'property="og:title"' index.html
+          grep -q 'property="og:url"' index.html
+          echo "Anchors and Open Graph tags present"

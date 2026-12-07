@@ -30,6 +30,7 @@ The page loads fonts, icons and the Tailwind CSS CDN, so an internet connection 
 ```text
 portfolio/
 ├── .gitignore   OS and editor noise
+├── LICENSE      MIT License
 └── index.html   complete single-file page: markup, styles and scripts
 ```
 
@@ -41,3 +42,7 @@ All content is in this one file. Edit `index.html` to update text, project links
 - [Fraud Detection Engine](https://github.com/rakshitahooda/credit-card-fraud-autoencoder)
 - [Job Scheduling System](https://github.com/rakshitahooda/job-scheduling-system)
 - [GitHub profile](https://github.com/rakshitahooda)
+
+## License
+
+This site is released under the MIT License. See [LICENSE](LICENSE) for details.
