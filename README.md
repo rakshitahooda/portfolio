@@ -29,8 +29,10 @@ The page loads fonts, icons and the Tailwind CSS CDN, so an internet connection 
 
 ```text
 portfolio/
+├── .github/workflows/checks.yml   CI page checks
 ├── .gitignore   OS and editor noise
 ├── LICENSE      MIT License
+├── README.md    this file
 └── index.html   complete single-file page: markup, styles and scripts
 ```
 
