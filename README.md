@@ -2,6 +2,9 @@
 
 A single-page static portfolio site for Rakshita Hooda, an AI/ML engineer and systems builder. The live site is served from GitHub Pages at [rakshitahooda.github.io/portfolio](https://rakshitahooda.github.io/portfolio/).
 
+[![Checks](https://github.com/rakshitahooda/portfolio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/rakshitahooda/portfolio/actions/workflows/checks.yml)
+
+
 ## What is on the page
 
 - **Home** (`#home`): hero section with the name and a short introduction.
@@ -22,6 +25,14 @@ py -m http.server 8000 --bind 127.0.0.1
 ```
 
 Then open `http://127.0.0.1:8000/`. If `py` is not installed but Python is, use `python -m http.server 8000 --bind 127.0.0.1`.
+
+On macOS/Linux, from the repository root:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:8000/`.
 
 The page loads fonts, icons and the Tailwind CSS CDN, so an internet connection is needed for the full styling. The layout is responsive and works without a separate build or bundler.
 
