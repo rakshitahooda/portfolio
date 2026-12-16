@@ -430,7 +430,7 @@
 <span class="font-bold tracking-wide">Online · Building</span>
 </div>
 <!-- Top-Right Candidate Button Trigger -->
-<button class="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-black/80 hover:bg-purple-900/80 border border-white/15 text-purple-300 hover:text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md" onclick="document.getElementById('openModalBtn').click()" title="Open Dossier">
+<button class="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-black/80 hover:bg-purple-900/80 border border-white/15 text-purple-300 hover:text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md shadow-md" onclick="document.getElementById('openModalBtn').click()" aria-label="Open dossier" title="Open Dossier">
 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
 </button>
 </div>
@@ -527,10 +527,10 @@
 </div>
 <!-- Filter Pill Buttons -->
 <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-850 p-1 rounded-xl border border-white/10 text-xs">
-<button class="stack-filter-btn px-3 py-1.5 rounded-lg bg-purple-600 text-white font-medium transition-all" data-filter="all">All (14)</button>
-<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="ai">AI / ML</button>
-<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="lang">Languages</button>
-<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="backend">Backend &amp; DB</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg bg-purple-600 text-white font-medium transition-all" data-filter="all" aria-pressed="true">All (14)</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="ai" aria-pressed="false">AI / ML</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="lang" aria-pressed="false">Languages</button>
+<button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="backend" aria-pressed="false">Backend &amp; DB</button>
 </div>
 </div>
 <!-- Skill Badges Grid -->
@@ -1030,9 +1030,9 @@
 </div>
 <!-- Interactive Tab Controls -->
 <div class="flex items-center gap-2 mt-5 mb-4 border-b border-white/5 pb-2 text-xs font-mono">
-<button class="px-3 py-1.5 rounded-lg font-medium transition-colors bg-purple-600 text-white" id="tabBioBtn">Core Bio</button>
-<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabCompetencyBtn">Competencies</button>
-<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabQuickFactsBtn">Quick Info</button>
+<button class="px-3 py-1.5 rounded-lg font-medium transition-colors bg-purple-600 text-white" id="tabBioBtn" aria-selected="true">Core Bio</button>
+<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabCompetencyBtn" aria-selected="false">Competencies</button>
+<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabQuickFactsBtn" aria-selected="false">Quick Info</button>
 </div>
 <!-- Tab Content Area -->
 <div class="space-y-3 text-xs text-slate-300 leading-relaxed" id="tabContentBio">
@@ -1572,6 +1572,7 @@
           if (btn) {
             btn.classList.remove('bg-purple-600', 'text-white');
             btn.classList.add('text-slate-400');
+            btn.setAttribute('aria-selected', 'false');
           }
         });
 
@@ -1582,6 +1583,7 @@
         if (activeBtn) {
           activeBtn.classList.add('bg-purple-600', 'text-white');
           activeBtn.classList.remove('text-slate-400');
+          activeBtn.setAttribute('aria-selected', 'true');
         }
         if (activeContent) {
           activeContent.classList.remove('hidden');
@@ -1667,9 +1669,11 @@
           filterButtons.forEach(b => {
             b.classList.remove('bg-purple-600', 'text-white');
             b.classList.add('text-slate-400');
+            b.setAttribute('aria-pressed', 'false');
           });
           btn.classList.add('bg-purple-600', 'text-white');
           btn.classList.remove('text-slate-400');
+          btn.setAttribute('aria-pressed', 'true');
 
           const filterCategory = btn.getAttribute('data-filter');
 
