@@ -311,7 +311,7 @@
 <!-- Quick Action Utilities -->
 <div class="flex items-center gap-2.5">
 <!-- Interactive Dossier / Quick Bio Modal Trigger -->
-<button class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-950/60 border border-purple-500/40 text-purple-200 hover:bg-purple-900/60 hover:border-purple-400 transition-all cursor-pointer shadow-sm shadow-purple-950" data-purpose="trigger-bio-modal" id="openModalBtn">
+<button aria-controls="engineerModal" aria-expanded="false" class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-950/60 border border-purple-500/40 text-purple-200 hover:bg-purple-900/60 hover:border-purple-400 transition-all cursor-pointer shadow-sm shadow-purple-950" data-purpose="trigger-bio-modal" id="openModalBtn">
 <i class="fa-regular fa-id-badge text-purple-300"></i>
 <span class="hidden sm:inline">In Short ;)</span>
 <span class="sm:hidden">Dossier</span>
@@ -1004,8 +1004,8 @@
 <!-- END: CustomNotificationToast -->
 <!-- BEGIN: InteractiveEngineerDossierModal -->
 <!-- Interactive Portrait & Engineer Dossier Modal Overlay (Hidden by default, triggered via button) -->
-<div aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-all duration-300" id="engineerModal" role="dialog">
-<div class="glass-card w-full max-w-2xl rounded-2xl border border-purple-500/40 p-6 sm:p-8 shadow-2xl relative bg-obsidian-900/95 transform transition-transform duration-300 max-h-[90vh] overflow-y-auto scale-100">
+<div aria-hidden="true" aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none" id="engineerModal" inert role="dialog">
+<div class="glass-card w-full max-w-2xl rounded-2xl border border-purple-500/40 p-6 sm:p-8 shadow-2xl relative bg-obsidian-900/95 transform transition-transform duration-300 max-h-[90vh] overflow-y-auto scale-95">
 <!-- Close Button -->
 <button aria-label="Close Profile Modal" class="absolute top-4 right-4 h-8 w-8 rounded-lg bg-obsidian-850 border border-white/10 text-slate-400 hover:text-white hover:border-white/30 flex items-center justify-center transition-colors cursor-pointer" id="closeModalBtn">
 <i class="fa-solid fa-xmark text-sm"></i>
@@ -1524,27 +1524,51 @@
       const closeModalBtn = document.getElementById('closeModalBtn');
       const modalCloseBottomBtn = document.getElementById('modalCloseBottomBtn');
 
+      let modalOpen = false;
+      let lastModalTrigger = null;
+
       function openModal() {
-        if (!engineerModal) return;
+        if (!engineerModal || modalOpen) return;
+        modalOpen = true;
+        lastModalTrigger = document.activeElement && document.activeElement !== document.body
+          ? document.activeElement
+          : openModalBtn;
         engineerModal.classList.remove('opacity-0', 'pointer-events-none');
+        engineerModal.removeAttribute('inert');
+        engineerModal.removeAttribute('aria-hidden');
+        if (openModalBtn) openModalBtn.setAttribute('aria-expanded', 'true');
         const modalContainer = engineerModal.querySelector('div');
         if (modalContainer) {
           modalContainer.classList.remove('scale-95');
           modalContainer.classList.add('scale-100');
         }
         document.body.style.overflow = 'hidden';
+        if (closeModalBtn) closeModalBtn.focus();
       }
 
       function closeModal() {
-        if (!engineerModal) return;
-        engineerModal.classList.add('opacity-0', 'pointer-events-none');
+        if (!engineerModal || !modalOpen) return;
+        modalOpen = false;
         const modalContainer = engineerModal.querySelector('div');
         if (modalContainer) {
           modalContainer.classList.remove('scale-100');
           modalContainer.classList.add('scale-95');
         }
         document.body.style.overflow = '';
+        if (openModalBtn) openModalBtn.setAttribute('aria-expanded', 'false');
+        const focusTarget = lastModalTrigger || openModalBtn;
+        if (focusTarget && focusTarget.focus) focusTarget.focus();
+        lastModalTrigger = null;
+        engineerModal.classList.add('opacity-0', 'pointer-events-none');
+        engineerModal.setAttribute('inert', '');
+        engineerModal.setAttribute('aria-hidden', 'true');
       }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOpen) {
+          closeModal();
+        }
+      });
 
       if (openModalBtn) openModalBtn.addEventListener('click', openModal);
       if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
