@@ -283,6 +283,19 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #7c3aed;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen text-slate-200 antialiased selection:bg-purple-600/30 selection:text-purple-200 bg-black" style="overflow: hidden;">
@@ -1099,6 +1112,9 @@
       // =========================================================================
       // 0. Smooth Navigation Scroll Mechanics with Header Offset Handling
       // =========================================================================
+      const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scrollBehavior = () => (prefersReducedMotion() ? 'auto' : 'smooth');
+
       const siteHeader = document.getElementById('siteHeader');
       const getHeaderOffset = () => {
         return siteHeader ? siteHeader.offsetHeight + 16 : 80;
@@ -1108,7 +1124,7 @@
         if (!targetId || targetId === '#home' || targetId === '#' || targetId === 'home') {
           window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: scrollBehavior()
           });
           return;
         }
@@ -1123,7 +1139,7 @@
 
           window.scrollTo({
             top: Math.max(0, offsetPosition),
-            behavior: 'smooth'
+            behavior: scrollBehavior()
           });
         }
       };
@@ -1149,7 +1165,7 @@
       if (brandLogoLink) {
         brandLogoLink.addEventListener('click', (e) => {
           e.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: scrollBehavior() });
           if (history.pushState) {
             history.pushState(null, null, '#home');
           }
@@ -1378,7 +1394,9 @@
             particles[i].draw(ctx);
           }
 
-          animationFrameId = requestAnimationFrame(renderLoop);
+          if (!prefersReducedMotion()) {
+            animationFrameId = requestAnimationFrame(renderLoop);
+          }
         };
 
         renderLoop();
