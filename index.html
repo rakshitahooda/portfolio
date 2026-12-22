@@ -1042,13 +1042,13 @@
 </div>
 </div>
 <!-- Interactive Tab Controls -->
-<div class="flex items-center gap-2 mt-5 mb-4 border-b border-white/5 pb-2 text-xs font-mono">
-<button class="px-3 py-1.5 rounded-lg font-medium transition-colors bg-purple-600 text-white" id="tabBioBtn" aria-selected="true">Core Bio</button>
-<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabCompetencyBtn" aria-selected="false">Competencies</button>
-<button class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabQuickFactsBtn" aria-selected="false">Quick Info</button>
+<div class="flex items-center gap-2 mt-5 mb-4 border-b border-white/5 pb-2 text-xs font-mono" role="tablist" aria-label="Dossier sections">
+<button type="button" role="tab" aria-controls="tabContentBio" tabindex="0" class="px-3 py-1.5 rounded-lg font-medium transition-colors bg-purple-600 text-white" id="tabBioBtn" aria-selected="true">Core Bio</button>
+<button type="button" role="tab" aria-controls="tabContentCompetency" tabindex="-1" class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabCompetencyBtn" aria-selected="false">Competencies</button>
+<button type="button" role="tab" aria-controls="tabContentQuickFacts" tabindex="-1" class="px-3 py-1.5 rounded-lg hover:text-white transition-colors text-slate-400" id="tabQuickFactsBtn" aria-selected="false">Quick Info</button>
 </div>
 <!-- Tab Content Area -->
-<div class="space-y-3 text-xs text-slate-300 leading-relaxed" id="tabContentBio">
+<div class="space-y-3 text-xs text-slate-300 leading-relaxed" id="tabContentBio" role="tabpanel" aria-labelledby="tabBioBtn" tabindex="0">
 <div class="p-3.5 rounded-xl bg-black border border-white/5">
 <span class="font-bold text-white block mb-1 text-sm font-display">Engineering Dossier Overview</span>
 <p class="text-slate-400 mb-2">
@@ -1062,7 +1062,7 @@
 </div>
 </div>
 </div>
-<div class="space-y-2.5 text-xs text-slate-300 hidden" id="tabContentCompetency">
+<div class="space-y-2.5 text-xs text-slate-300 hidden" id="tabContentCompetency" role="tabpanel" aria-labelledby="tabCompetencyBtn" tabindex="0">
 <div class="p-3.5 rounded-xl bg-black border border-white/5 space-y-2">
 <div class="flex justify-between items-center text-[11px]">
 <span class="font-mono text-white">Machine Learning &amp; Deep Learning (PyTorch, TF)</span>
@@ -1087,7 +1087,7 @@
 </div>
 </div>
 </div>
-<div class="space-y-2 text-xs hidden" id="tabContentQuickFacts">
+<div class="space-y-2 text-xs hidden" id="tabContentQuickFacts" role="tabpanel" aria-labelledby="tabQuickFactsBtn" tabindex="0">
 <div class="p-3.5 rounded-xl bg-black border border-white/5 space-y-2 font-mono text-[11px] text-slate-300"><p class=""><span class="text-purple-400">&gt; Location:</span> India (Open to Remote &amp; Global Relocation)</p>
 <p class=""><span class="text-purple-300">&gt; Primary Email:</span> Rakshita.code@gmail.com</p>
 <p class=""><span class="text-blue-400">&gt; GitHub:</span> github.com/rakshitahooda</p>
@@ -1610,6 +1610,8 @@
       const tabContentQuickFacts = document.getElementById('tabContentQuickFacts');
 
       function switchModalTab(activeBtn, activeContent) {
+        const modalTabButtons = [tabBioBtn, tabCompetencyBtn, tabQuickFactsBtn].filter(Boolean);
+        modalTabButtons.forEach(btn => btn.setAttribute('tabindex', btn === activeBtn ? '0' : '-1'));
         [tabBioBtn, tabCompetencyBtn, tabQuickFactsBtn].forEach(btn => {
           if (btn) {
             btn.classList.remove('bg-purple-600', 'text-white');
@@ -1635,6 +1637,25 @@
       if (tabBioBtn) tabBioBtn.addEventListener('click', () => switchModalTab(tabBioBtn, tabContentBio));
       if (tabCompetencyBtn) tabCompetencyBtn.addEventListener('click', () => switchModalTab(tabCompetencyBtn, tabContentCompetency));
       if (tabQuickFactsBtn) tabQuickFactsBtn.addEventListener('click', () => switchModalTab(tabQuickFactsBtn, tabContentQuickFacts));
+      const dossierTabs = [
+        [tabBioBtn, tabContentBio],
+        [tabCompetencyBtn, tabContentCompetency],
+        [tabQuickFactsBtn, tabContentQuickFacts],
+      ].filter(([btn, panel]) => btn && panel);
+      dossierTabs.forEach(([btn], index) => {
+        btn.addEventListener('keydown', event => {
+          let nextIndex;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % dossierTabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index + dossierTabs.length - 1) % dossierTabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = dossierTabs.length - 1;
+          else return;
+          event.preventDefault();
+          const [nextTab, panel] = dossierTabs[nextIndex];
+          switchModalTab(nextTab, panel);
+          nextTab.focus();
+        });
+      });
 
       // =========================================================================
       // 7. Copy-to-Clipboard & Custom AMOLED Notification Toast
