@@ -1688,6 +1688,16 @@
       }
 
       function executeCopy(buttonLabelEl, buttonIconEl, originalLabelText) {
+        const showCopyFailure = () => {
+          if (buttonLabelEl) buttonLabelEl.textContent = "Copy failed";
+          setTimeout(() => {
+            if (buttonLabelEl) buttonLabelEl.textContent = originalLabelText;
+          }, 2400);
+        };
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          showCopyFailure();
+          return;
+        }
         navigator.clipboard.writeText(targetEmail).then(() => {
           triggerToast();
           if (buttonLabelEl) buttonLabelEl.textContent = "Copied!";
@@ -1700,13 +1710,7 @@
               buttonIconEl.className = "fa-regular fa-copy";
             }
           }, 2400);
-        }).catch(() => {
-          triggerToast();
-          if (buttonLabelEl) buttonLabelEl.textContent = "Copied!";
-          setTimeout(() => {
-            if (buttonLabelEl) buttonLabelEl.textContent = originalLabelText;
-          }, 2400);
-        });
+        }).catch(showCopyFailure);
       }
 
       if (copyEmailQuickBtn) {
