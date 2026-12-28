@@ -545,6 +545,7 @@
 <button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="lang" aria-pressed="false">Languages</button>
 <button class="stack-filter-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all" data-filter="backend" aria-pressed="false">Backend &amp; DB</button>
 </div>
+<p aria-live="polite" class="sr-only" id="stackFilterStatus" role="status"></p>
 </div>
 <!-- Skill Badges Grid -->
 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5" id="techStackGrid">
@@ -1730,6 +1731,10 @@
       // =========================================================================
       const filterButtons = document.querySelectorAll('.stack-filter-btn');
       const techItems = document.querySelectorAll('.tech-item');
+      const stackFilterStatus = document.getElementById('stackFilterStatus');
+      if (stackFilterStatus) {
+        stackFilterStatus.textContent = `Showing all ${techItems.length} technologies`;
+      }
 
       filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1744,14 +1749,19 @@
 
           const filterCategory = btn.getAttribute('data-filter');
 
+          let visibleCount = 0;
           techItems.forEach(item => {
             const itemCat = item.getAttribute('data-category');
             if (filterCategory === 'all' || itemCat === filterCategory) {
               item.style.display = 'flex';
+              visibleCount += 1;
             } else {
               item.style.display = 'none';
             }
           });
+          if (stackFilterStatus) {
+            stackFilterStatus.textContent = `Showing ${visibleCount} of ${techItems.length} technologies`;
+          }
         });
       });
 
