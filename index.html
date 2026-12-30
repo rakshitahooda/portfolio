@@ -1395,12 +1395,30 @@
             particles[i].draw(ctx);
           }
 
-          if (!prefersReducedMotion()) {
+          if (shouldRunParticles()) {
             animationFrameId = requestAnimationFrame(renderLoop);
+          } else {
+            animationFrameId = null;
           }
         };
 
-        renderLoop();
+        let heroVisible = true;
+        const shouldRunParticles = () => heroVisible && !document.hidden && !prefersReducedMotion();
+        const startParticleLoop = () => {
+          if (shouldRunParticles() && animationFrameId === null) {
+            renderLoop();
+          }
+        };
+
+        if (typeof IntersectionObserver !== "undefined") {
+          new IntersectionObserver((entries) => {
+            heroVisible = entries.some(entry => entry.isIntersecting);
+            startParticleLoop();
+          }, { threshold: 0 }).observe(heroSection);
+        }
+        document.addEventListener('visibilitychange', startParticleLoop);
+
+        startParticleLoop();
       }
 
       // =========================================================================
